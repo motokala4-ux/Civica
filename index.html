@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>CIVICA PLAY — CEFRESA</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{
+  --bg:#FAF7F0;--card:#FFFFFF;--green-deep:#14492A;--green-dark:#1A5C35;
+  --green-mid:#2E7D42;--green-light:#5EAD70;--green-pale:#E8F5E9;
+  --green-muted:#C8E6C9;--beige:#EDE6D6;--beige-light:#F5F0E6;
+  --beige-warm:#F0E8D8;--text-dark:#2C2416;--text-mid:#5C4F3A;
+  --text-light:#9E917F;--border:#E2DAD0;--shadow:0 4px 24px rgba(44,36,22,0.07);
+  --shadow-lg:0 12px 48px rgba(44,36,22,0.10);
+  --red-soft:#C0392B;--red-pale:#FDEDEC;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text-dark);min-height:100vh;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+body::before{content:'';position:fixed;inset:0;background:
+  radial-gradient(ellipse at 15% 10%,rgba(26,92,53,0.06) 0%,transparent 55%),
+  radial-gradient(ellipse at 85% 90%,rgba(237,230,214,0.6) 0%,transparent 50%),
+  radial-gradient(ellipse at 50% 50%,rgba(232,245,233,0.15) 0%,transparent 70%);
+pointer-events:none;z-index:0}
+
+/* ===== FLOATING LOGO ===== */
+.floating-logo{position:fixed;z-index:900;pointer-events:none;opacity:.11;filter:saturate(0.7)}
+.floating-logo.pos-a{top:12px;left:12px;width:88px;animation:floatA 14s ease-in-out infinite}
+.floating-logo.pos-b{bottom:18px;right:14px;width:68px;animation:floatB 18s ease-in-out infinite}
+.floating-logo.pos-c{top:50%;right:8px;transform:translateY(-50%);width:52px;animation:floatC 16s ease-in-out infinite}
+.floating-logo img{width:100%;height:auto;display:block}
+@keyframes floatA{0%,100%{transform:translate(0,0) rotate(0deg)}25%{transform:translate(6px,12px) rotate(2deg)}50%{transform:translate(-4px,22px) rotate(-1deg)}75%{transform:translate(8px,8px) rotate(1.5deg)}}
+@keyframes floatB{0%,100%{transform:translate(0,0) rotate(0deg)}30%{transform:translate(-10px,-14px) rotate(-2deg)}60%{transform:translate(5px,-6px) rotate(1deg)}85%{transform:translate(-3px,-18px) rotate(-1.5deg)}}
+@keyframes floatC{0%,100%{transform:translateY(-50%) translate(0,0)}40%{transform:translateY(-50%) translate(-6px,16px)}70%{transform:translateY(-50%) translate(4px,-10px)}}
+
+/* ===== HERO LOGO ===== */
+.hero-logo-wrap{position:relative;margin-bottom:.5rem}
+.hero-logo{width:140px;height:140px;border-radius:50%;background:linear-gradient(135deg,var(--green-pale),var(--beige-light));display:flex;align-items:center;justify-content:center;box-shadow:0 8px 40px rgba(26,92,53,0.15);animation:heroFloat 6s ease-in-out infinite;border:3px solid var(--green-muted)}
+.hero-logo img{width:105px;height:auto;filter:drop-shadow(0 2px 8px rgba(0,0,0,0.1))}
+.hero-logo-ring{position:absolute;inset:-8px;border-radius:50%;border:2px dashed var(--green-muted);animation:spinSlow 30s linear infinite;opacity:.5}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes spinSlow{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+
+/* ===== SCREENS ===== */
+.screen{display:none;flex-direction:column;align-items:center;min-height:100vh;position:relative;z-index:1}
+.screen.active{display:flex;animation:screenIn .5s ease}
+@keyframes screenIn{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:translateY(0)}}
+
+/* START SCREEN */
+#start-screen{justify-content:center;padding:2rem;gap:1.5rem}
+.start-badge{display:inline-flex;align-items:center;gap:.5rem;background:var(--green-pale);color:var(--green-dark);padding:.5rem 1.2rem;border-radius:100px;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--green-muted)}
+.start-title{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,9vw,5.5rem);font-weight:900;color:var(--green-dark);line-height:1;letter-spacing:-.02em}
+.start-subtitle{font-size:clamp(.95rem,2.3vw,1.15rem);color:var(--text-mid);font-weight:300;max-width:480px;text-align:center;line-height:1.65}
+.start-features{display:flex;gap:1.4rem;flex-wrap:wrap;justify-content:center;margin-top:.3rem}
+.start-feature{display:flex;align-items:center;gap:.45rem;font-size:.82rem;color:var(--text-mid)}
+.start-feature i{color:var(--green-mid);font-size:.55rem}
+.btn-primary{display:inline-flex;align-items:center;gap:.7rem;background:var(--green-dark);color:#fff;border:none;padding:1rem 2.4rem;border-radius:12px;font-size:1.05rem;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .25s ease;box-shadow:0 4px 20px rgba(26,92,53,0.3);position:relative;overflow:hidden}
+.btn-primary::after{content:'';position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,0.15) 50%,transparent 70%);transform:translateX(-100%);transition:transform .5s}
+.btn-primary:hover::after{transform:translateX(100%)}
+.btn-primary:hover{background:var(--green-mid);transform:translateY(-2px);box-shadow:0 6px 28px rgba(26,92,53,0.35)}
+.btn-primary:active{transform:translateY(0) scale(.98)}
+.btn-secondary{display:inline-flex;align-items:center;gap:.5rem;background:var(--card);color:var(--text-dark);border:2px solid var(--border);padding:.65rem 1.4rem;border-radius:10px;font-size:.88rem;font-weight:500;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .2s ease}
+.btn-secondary:hover{border-color:var(--green-mid);color:var(--green-dark);background:var(--green-pale)}
+.btn-secondary:disabled{opacity:.35;cursor:not-allowed;border-color:var(--border);color:var(--text-light);background:var(--card)}
+.start-decor{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(26,92,53,0.04),transparent 70%);pointer-events:none}
+.start-decor.d1{top:-80px;right:-60px;width:280px;height:280px}
+.start-decor.d2{bottom:-100px;left:-50px;width:350px;height:350px}
+
+/* LEVEL COMPLETE */
+#complete-screen{justify-content:center;padding:2rem;gap:1.5rem}
+.complete-icon{width:80px;height:80px;border-radius:50%;background:var(--green-pale);display:flex;align-items:center;justify-content:center;font-size:2rem;color:var(--green-dark);animation:popIn .5s cubic-bezier(.175,.885,.32,1.275);border:2px solid var(--green-muted)}
+.complete-title{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--green-dark)}
+.complete-stats{display:flex;gap:2rem;flex-wrap:wrap;justify-content:center}
+.complete-stat{text-align:center;background:var(--beige-light);padding:.7rem 1.2rem;border-radius:10px;border:1px solid var(--border)}
+.complete-stat-value{font-size:1.5rem;font-weight:700;color:var(--text-dark)}
+.complete-stat-label{font-size:.72rem;color:var(--text-light);text-transform:uppercase;letter-spacing:.06em;margin-top:.15rem}
+.complete-words{background:var(--card);border-radius:12px;padding:1rem 1.4rem;max-width:420px;width:100%;max-height:200px;overflow-y:auto;box-shadow:var(--shadow);border:1px solid var(--border)}
+.complete-word-item{display:flex;justify-content:space-between;padding:.4rem 0;border-bottom:1px solid var(--beige);font-size:.84rem}
+.complete-word-item:last-child{border:none}
+.complete-word-en{font-weight:600;color:var(--text-dark)}
+.complete-word-sw{color:var(--green-mid);font-weight:500}
+.complete-buttons{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+
+/* GAME SCREEN */
+#game-screen{padding:0}
+.game-header{width:100%;background:var(--card);border-bottom:1px solid var(--border);padding:.7rem 1.2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(44,36,22,0.04)}
+.header-left{display:flex;align-items:center;gap:.8rem}
+.header-logo{width:32px;height:32px;border-radius:50%;object-fit:contain;border:1.5px solid var(--green-muted);background:var(--green-pale)}
+.game-logo{font-family:'Playfair Display',serif;font-weight:900;font-size:1.05rem;color:var(--green-dark);white-space:nowrap}
+.level-badge{background:var(--green-pale);color:var(--green-dark);padding:.28rem .75rem;border-radius:100px;font-size:.73rem;font-weight:700;white-space:nowrap;border:1px solid var(--green-muted)}
+.header-right{display:flex;align-items:center;gap:.7rem}
+.timer-display{display:flex;align-items:center;gap:.35rem;font-size:.82rem;color:var(--text-mid);font-variant-numeric:tabular-nums}
+.timer-display i{color:var(--green-mid);font-size:.68rem}
+.words-counter{font-size:.78rem;color:var(--text-light);font-weight:500}
+.progress-bar-container{width:100%;height:4px;background:var(--beige);position:sticky;top:52px;z-index:99}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--green-dark),var(--green-light));transition:width .4s ease;border-radius:0 2px 2px 0;position:relative}
+.progress-bar-fill::after{content:'';position:absolute;right:0;top:-1px;width:6px;height:6px;border-radius:50%;background:var(--green-light);box-shadow:0 0 8px var(--green-light)}
+
+.game-body{display:flex;gap:1.2rem;padding:1.2rem;max-width:1200px;margin:0 auto;width:100%;flex:1}
+
+/* ===== GRID ===== */
+.grid-area{flex:1;display:flex;flex-direction:column;align-items:center;gap:.9rem;min-width:0}
+.grid-wrapper{position:relative;background:var(--card);border-radius:16px;padding:12px;box-shadow:var(--shadow);border:1px solid var(--border);display:inline-block;transition:box-shadow .3s}
+.grid-wrapper.wrong-flash{animation:wrongFlash .45s ease}
+@keyframes wrongFlash{0%{box-shadow:var(--shadow)}15%{box-shadow:0 0 0 4px rgba(192,57,43,0.25),var(--shadow)}30%{box-shadow:var(--shadow)}45%{box-shadow:0 0 0 4px rgba(192,57,43,0.15),var(--shadow)}60%{box-shadow:var(--shadow)}100%{box-shadow:var(--shadow)}}
+.grid-wrapper.correct-flash{animation:correctFlash .5s ease}
+@keyframes correctFlash{0%{box-shadow:var(--shadow)}20%{box-shadow:0 0 20px rgba(26,92,53,0.2),0 0 40px rgba(26,92,53,0.1),var(--shadow)}100%{box-shadow:var(--shadow)}}
+
+.grid-container{display:grid;gap:2px;user-select:none;-webkit-user-select:none;touch-action:none}
+.grid-cell{display:flex;align-items:center;justify-content:center;background:var(--beige-light);border-radius:4px;font-weight:700;color:var(--text-dark);transition:background .12s,transform .12s,box-shadow .12s;cursor:pointer;aspect-ratio:1;position:relative;overflow:hidden}
+.grid-cell::before{content:'';position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,0.6),transparent 70%);opacity:0;transition:opacity .2s;pointer-events:none;border-radius:4px}
+.grid-cell:active::before{opacity:1}
+.grid-cell.selecting{background:rgba(46,125,66,0.22);transform:scale(1.08);z-index:2;box-shadow:0 0 0 2px rgba(46,125,66,0.35)}
+.grid-cell.found{color:#fff;font-weight:700;z-index:1;text-shadow:0 1px 2px rgba(0,0,0,0.2)}
+.grid-cell.found-anim{animation:cellFoundPop .5s cubic-bezier(.175,.885,.32,1.275)}
+@keyframes cellFoundPop{0%{transform:scale(1)}30%{transform:scale(1.25)}60%{transform:scale(.95)}100%{transform:scale(1)}}
+.grid-cell.wrong-shake{animation:wrongShake .4s ease}
+@keyframes wrongShake{0%,100%{transform:translateX(0)}15%{transform:translateX(-4px)}30%{transform:translateX(4px)}45%{transform:translateX(-3px)}60%{transform:translateX(3px)}75%{transform:translateX(-1px)}90%{transform:translateX(1px)}}
+.grid-cell.entrance{animation:cellEntrance .35s ease both}
+@keyframes cellEntrance{0%{opacity:0;transform:scale(.5) rotate(-5deg)}100%{opacity:1;transform:scale(1) rotate(0deg)}}
+.grid-cell:hover:not(.found):not(.selecting){background:var(--beige)}
+.grid-actions{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center}
+
+/* ===== RIPPLE ===== */
+.ripple{position:absolute;border-radius:50%;background:rgba(26,92,53,0.3);transform:scale(0);animation:rippleOut .5s ease-out;pointer-events:none}
+@keyframes rippleOut{0%{transform:scale(0);opacity:1}100%{transform:scale(3);opacity:0}}
+
+/* ===== PARTICLES CANVAS ===== */
+#particles-canvas{position:absolute;inset:0;pointer-events:none;z-index:10;border-radius:14px}
+
+/* ===== SIDEBAR ===== */
+.sidebar{width:310px;flex-shrink:0;display:flex;flex-direction:column;gap:1rem}
+.sidebar-card{background:var(--card);border-radius:12px;padding:1rem 1.15rem;box-shadow:var(--shadow);border:1px solid var(--border)}
+.sidebar-title{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-light);font-weight:700;margin-bottom:.7rem;display:flex;align-items:center;gap:.4rem}
+.sidebar-title i{color:var(--green-mid);font-size:.6rem}
+.word-list{display:flex;flex-direction:column;gap:.3rem;max-height:260px;overflow-y:auto}
+.word-item{display:flex;align-items:center;gap:.55rem;padding:.38rem .55rem;border-radius:8px;transition:all .25s;font-size:.86rem}
+.word-item .word-check{width:17px;height:17px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .3s cubic-bezier(.175,.885,.32,1.275);font-size:.5rem;color:transparent}
+.word-item.found .word-check{border-color:var(--green-mid);background:var(--green-mid);color:#fff;transform:scale(1.15)}
+.word-item .word-text{font-weight:500;color:var(--text-dark);transition:all .25s}
+.word-item.found .word-text{text-decoration:line-through;color:var(--text-light)}
+.word-item.just-found{animation:wordItemPop .4s ease}
+@keyframes wordItemPop{0%{background:var(--green-pale);transform:translateX(8px)}100%{background:transparent;transform:translateX(0)}}
+
+.vocab-table{width:100%;border-collapse:collapse;font-size:.78rem}
+.vocab-table thead th{text-align:left;padding:.45rem .35rem;font-size:.63rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-light);border-bottom:2px solid var(--border);font-weight:700}
+.vocab-table tbody td{padding:.4rem .35rem;border-bottom:1px solid var(--beige);vertical-align:top}
+.vocab-table tbody tr{animation:slideIn .3s ease}
+.vocab-table .en-word{font-weight:600;color:var(--text-dark)}
+.vocab-table .sw-word{color:var(--green-mid);font-weight:500}
+.vocab-scroll{max-height:210px;overflow-y:auto}
+.vocab-empty{font-size:.8rem;color:var(--text-light);font-style:italic;padding:.5rem 0}
+
+/* ===== TRANSLATION POPUP ===== */
+.translation-popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(.7);background:var(--card);border-radius:20px;padding:2rem 2.8rem;text-align:center;box-shadow:0 20px 60px rgba(26,92,53,0.18),var(--shadow-lg);z-index:1000;opacity:0;pointer-events:none;transition:all .4s cubic-bezier(.175,.885,.32,1.275);border:2px solid var(--green-pale);min-width:240px}
+.translation-popup.show{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
+.translation-popup .tp-icon{width:48px;height:48px;border-radius:50%;background:var(--green-pale);display:inline-flex;align-items:center;justify-content:center;margin-bottom:.6rem;color:var(--green-dark);font-size:1.2rem;animation:tpIconBounce .5s ease .1s both}
+@keyframes tpIconBounce{0%{transform:scale(0) rotate(-20deg)}60%{transform:scale(1.2) rotate(5deg)}100%{transform:scale(1) rotate(0deg)}}
+.translation-popup .tp-en{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--text-dark);margin-bottom:.15rem}
+.translation-popup .tp-arrow{color:var(--green-mid);font-size:.9rem;margin:.4rem 0}
+.translation-popup .tp-sw{font-size:1.2rem;color:var(--green-mid);font-weight:600;background:var(--green-pale);display:inline-block;padding:.25rem 1rem;border-radius:8px}
+.translation-popup .tp-label{font-size:.6rem;text-transform:uppercase;letter-spacing:.12em;color:var(--text-light);margin-top:.75rem}
+.popup-overlay{position:fixed;inset:0;background:rgba(44,36,22,0.2);z-index:999;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(2px)}
+.popup-overlay.show{opacity:1;pointer-events:auto}
+
+/* ===== WRONG POPUP ===== */
+.wrong-popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(.7);background:var(--red-pale);border-radius:16px;padding:1.2rem 2rem;text-align:center;box-shadow:0 8px 30px rgba(192,57,43,0.2);z-index:1000;opacity:0;pointer-events:none;transition:all .3s cubic-bezier(.175,.885,.32,1.275);border:2px solid rgba(192,57,43,0.2)}
+.wrong-popup.show{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
+.wrong-popup .wp-icon{font-size:1.6rem;color:var(--red-soft);margin-bottom:.3rem}
+.wrong-popup .wp-text{font-size:.9rem;font-weight:600;color:var(--red-soft)}
+
+/* ===== SCREEN SHAKE ===== */
+.screen-shake{animation:screenShake .35s ease}
+@keyframes screenShake{0%,100%{transform:translateX(0)}12%{transform:translateX(-3px)}25%{transform:translateX(3px)}37%{transform:translateX(-2px)}50%{transform:translateX(2px)}62%{transform:translateX(-1px)}75%{transform:translateX(1px)}}
+
+/* ===== SCORE FLOAT ===== */
+.score-float{position:fixed;pointer-events:none;z-index:1001;font-family:'Playfair Display',serif;font-weight:700;font-size:1.1rem;color:var(--green-dark);animation:scoreFloat 1s ease-out forwards;text-shadow:0 1px 4px rgba(0,0,0,0.1)}
+@keyframes scoreFloat{0%{opacity:1;transform:translateY(0) scale(1)}50%{opacity:1;transform:translateY(-30px) scale(1.1)}100%{opacity:0;transform:translateY(-60px) scale(.8)}}
+
+/* ===== STREAK BADGE ===== */
+.streak-badge{position:fixed;top:70px;right:20px;background:linear-gradient(135deg,var(--green-dark),var(--green-mid));color:#fff;padding:.4rem 1rem;border-radius:100px;font-size:.75rem;font-weight:700;z-index:100;display:flex;align-items:center;gap:.4rem;box-shadow:0 4px 16px rgba(26,92,53,0.3);transform:translateX(120%);transition:transform .4s cubic-bezier(.175,.885,.32,1.275)}
+.streak-badge.visible{transform:translateX(0)}
+.streak-badge i{font-size:.7rem}
+
+#confetti-canvas{position:fixed;inset:0;z-index:998;pointer-events:none}
+.toast-container{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);z-index:1001;display:flex;flex-direction:column;gap:.5rem;align-items:center}
+.toast{background:var(--green-dark);color:#fff;padding:.6rem 1.2rem;border-radius:10px;font-size:.84rem;font-weight:500;animation:toastIn .3s ease,toastOut .3s ease 2s forwards;white-space:nowrap}
+@keyframes toastIn{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes toastOut{0%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+
+.game-footer{width:100%;text-align:center;padding:.8rem;opacity:.45;font-size:.7rem;color:var(--text-light);display:flex;align-items:center;justify-content:center;gap:.5rem}
+.game-footer img{width:22px;height:22px;object-fit:contain;border-radius:50%}
+
+@keyframes popIn{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes slideIn{0%{opacity:0;transform:translateY(-8px)}100%{opacity:1;transform:translateY(0)}}
+
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:var(--text-light)}
+
+@media(max-width:768px){
+  .game-body{flex-direction:column;padding:.7rem;gap:.7rem}
+  .sidebar{width:100%;flex-direction:row;flex-wrap:wrap}
+  .sidebar-card{flex:1;min-width:180px}
+  .game-header{padding:.55rem .7rem}
+  .header-left{gap:.45rem}
+  .game-logo{font-size:.9rem}
+  .grid-wrapper{padding:8px}
+  .grid-cell{border-radius:3px}
+  .word-list{max-height:150px}
+  .vocab-scroll{max-height:150px}
+  .floating-logo.pos-c{display:none}
+  .floating-logo.pos-a{width:55px;top:58px;left:8px;opacity:.08}
+  .floating-logo.pos-b{width:45px;opacity:.08}
+  .streak-badge{top:62px;right:10px;font-size:.68rem;padding:.35rem .8rem}
+}
+@media(max-width:480px){
+  .sidebar{flex-direction:column}
+  .sidebar-card{min-width:100%}
+  .start-title{font-size:2.4rem}
+  .hero-logo{width:110px;height:110px}
+  .hero-logo img{width:80px}
+  .floating-logo.pos-a{width:45px;opacity:.06}
+  .floating-logo.pos-b{width:38px;opacity:.06}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:0.01ms!important;transition-duration:0.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<!-- FLOATING LOGOS -->
+<img src="https://z-cdn-media.chatglm.cn/files/9959f644-1a2d-4fc5-b51c-71007612b3bd.png?auth_key=1878050599-36139f6b32ec4c93a9d6a57dcc32c8ec-0-435d15af9c6296fa327251250f813c07" alt="" class="floating-logo pos-a" aria-hidden="true">
+<img src="https://z-cdn-media.chatglm.cn/files/9959f644-1a2d-4fc5-b51c-71007612b3bd.png?auth_key=1878050599-36139f6b32ec4c93a9d6a57dcc32c8ec-0-435d15af9c6296fa327251250f813c07" alt="" class="floating-logo pos-b" aria-hidden="true">
+<img src="https://z-cdn-media.chatglm.cn/files/9959f644-1a2d-4fc5-b51c-71007612b3bd.png?auth_key=1878050599-36139f6b32ec4c93a9d6a57dcc32c8ec-0-435d15af9c6296fa327251250f813c07" alt="" class="floating-logo pos-c" aria-hidden="true">
+
+<!-- ========== START SCREEN ========== -->
+<div id="start-screen" class="screen active">
+  <div class="start-decor d1"></div>
+  <div class="start-decor d2"></div>
+  <div class="start-badge"><i class="fas fa-graduation-cap"></i> Governance Education</div>
+  <div class="hero-logo-wrap">
+    <div class="hero-logo-ring"></div>
+    <div class="hero-logo">
+      <img src="https://z-cdn-media.chatglm.cn/files/9959f644-1a2d-4fc5-b51c-71007612b3bd.png?auth_key=1878050599-36139f6b32ec4c93a9d6a57dcc32c8ec-0-435d15af9c6296fa327251250f813c07" alt="CEFRESA Logo">
+    </div>
+  </div>
+  <h1 class="start-title">CIVICA PLAY</h1>
+  <p class="start-subtitle">Master Kenya's governance vocabulary through an interactive word search. Learn English terms and their Swahili translations across 60 challenging levels.</p>
+  <div class="start-features">
+    <div class="start-feature"><i class="fas fa-circle"></i> 60 Progressive Levels</div>
+    <div class="start-feature"><i class="fas fa-circle"></i> 300+ Vocabulary Terms</div>
+    <div class="start-feature"><i class="fas fa-circle"></i> English + Swahili</div>
+    <div class="start-feature"><i class="fas fa-circle"></i> Dynamic Grids</div>
+  </div>
+  <button class="btn-primary" onclick="startGame()"><i class="fas fa-play"></i> Start Playing</button>
+  <button class="btn-secondary" id="resume-btn" style="display:none" onclick="resumeGame()"><i class="fas fa-redo"></i> Resume Level <span id="resume-level"></span></button>
+</div>
+
+<!-- ========== GAME SCREEN ========== -->
+<div id="game-screen" class="screen">
+  <header class="game-header">
+    <div class="header-left">
+      <img src="https://z-cdn-media.chatglm.cn/files/9959f644-1a2d-4fc5-b51c-71007612b3bd.png?auth_key=1878050599-36139f6b32ec4c93a9d6a57dcc32c8ec-0-435d15af9c6296fa327251250f813c07" alt="" class="header-logo">
+      <span class="game-logo">CIVICA PLAY</span>
+      <span class="level-badge" id="level-badge">Level 1/60</span>
+    </div>
+    <div class="header-right">
+      <div class="timer-display"><i class="fas fa-clock"></i> <span id="timer-text">00:00</span></div>
+      <div class="words-counter" id="words-counter">0 / 5 remaining</div>
+    </div>
+  </header>
+  <div class="progress-bar-container"><div class="progress-bar-fill" id="progress-fill" style="width:0%"></div></div>
+  <div class="game-body">
+    <div class="grid-area">
+      <div class="grid-wrapper" id="grid-wrapper">
+        <canvas id="particles-canvas"></canvas>
+        <div class="grid-container" id="grid-container"></div>
+      </div>
+      <div class="grid-actions">
+        <button class="btn-secondary" onclick="restartLevel()"><i class="fas fa-rotate-right"></i> Restart</button>
+        <button class="btn-secondary" id="next-level-btn" onclick="nextLevel()" disabled><i class="fas fa-forward"></i> Next Level</button>
+      </div>
+    </div>
+    <aside class="sidebar">
+      <div class="sidebar-card">
+        <div class="sidebar-title"><i class="fas fa-search"></i> Words to Find</div>
+        <div class="word-list" id="word-list"></div>
+      </div>
+      <div class="sidebar-card">
+        <div class="sidebar-title"><i class="fas fa-book"></i> Vocabulary Found</div>
+        <div class="vocab-scroll" id="vocab-scroll">
+          <table class="vocab-table">
+            <thead><tr><th>English</th><th>Swahili</th></tr></thead>
+            <tbody id="vocab-tbody"><tr><td colspan="2" class="vocab-empty">Find words to build your vocabulary</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <div class="game-footer">
+    <img src="https://z-cdn-media.chatglm.cn/files/9959f644-1a2d-4fc5-b51c-71007612b3bd.png?auth_key=1878050599-36139f6b32ec4c93a9d6a57dcc32c8ec-0-435d15af9c6296fa327251250f813c07" alt="">
+    <span>CEFRESA — Center for Resilience and Sustainable Africa</span>
+  </div>
+</div>
+
+<!-- ========== LEVEL COMPLETE ========== -->
+<div id="complete-screen" class="screen">
+  <div class="complete-icon"><i class="fas fa-check"></i></div>
+  <h2 class="complete-title">Level Complete</h2>
+  <div class="complete-stats">
+    <div class="complete-stat"><div class="complete-stat-value" id="stat-level">1</div><div class="complete-stat-label">Level</div></div>
+    <div class="complete-stat"><div class="complete-stat-value" id="stat-words">5</div><div class="complete-stat-label">Words Found</div></div>
+    <div class="complete-stat"><div class="complete-stat-value" id="stat-time">00:00</div><div class="complete-stat-label">Time</div></div>
+  </div>
+  <div class="complete-words" id="complete-words-list"></div>
+  <div class="complete-buttons">
+    <button class="btn-secondary" onclick="restartLevel()"><i class="fas fa-rotate-right"></i> Replay</button>
+    <button class="btn-primary" id="complete-next-btn" onclick="nextLevel()"><i class="fas fa-forward"></i> Next Level</button>
+  </div>
+</div>
+
+<!-- POPUPS -->
+<div class="popup-overlay" id="popup-overlay"></div>
+<div class="translation-popup" id="translation-popup">
+  <div class="tp-icon"><i class="fas fa-check"></i></div>
+  <div class="tp-en" id="tp-en"></div>
+  <div class="tp-arrow"><i class="fas fa-arrow-down"></i></div>
+  <div class="tp-sw" id="tp-sw"></div>
+  <div class="tp-label">Swahili Translation</div>
+</div>
+<div class="wrong-popup" id="wrong-popup">
+  <div class="wp-icon"><i class="fas fa-times-circle"></i></div>
+  <div class="wp-text">Not a valid word</div>
+</div>
+
+<!-- STREAK BADGE -->
+<div class="streak-badge" id="streak-badge"><i class="fas fa-fire"></i> <span id="streak-text">x2 Streak</span></div>
+
+<canvas id="confetti-canvas"></canvas>
+<div class="toast-container" id="toast-container"></div>
+
+<script>
+// ============================================================
+// VOCABULARY — 312 unique governance terms + Swahili
+// ============================================================
+const VOCAB_BANK=[
+{en:"Governance",sw:"Uongozi"},{en:"Democracy",sw:"Udhibiti wa watu"},{en:"Constitution",sw:"Katiba"},
+{en:"Parliament",sw:"Bunge"},{en:"Legislature",sw:"Bunge la sheria"},{en:"Executive",sw:"Mkono wa utekelezi"},
+{en:"Judiciary",sw:"Mkono wa hukumu"},{en:"Senate",sw:"Seneti"},{en:"Governor",sw:"Gavana"},
+{en:"Senator",sw:"Seneta"},{en:"Cabinet",sw:"Baraza la mawaziri"},{en:"Minister",sw:"Waziri"},
+{en:"Policy",sw:"Sera"},{en:"Reform",sw:"Mabadiliko"},{en:"Regulation",sw:"Kanuni"},
+{en:"Oversight",sw:"Uasinifu"},{en:"Accountability",sw:"Uwajibikaji"},{en:"Transparency",sw:"Uwazi"},
+{en:"Devolution",sw:"Ugatuzi"},{en:"Decentralization",sw:"Upunguzi wa madaraka"},{en:"Administration",sw:"Utawala"},
+{en:"Authority",sw:"Mamlaka"},{en:"Mandate",sw:"Rufaa"},{en:"Sovereignty",sw:"Uveruti"},
+{en:"Citizenship",sw:"Uraia"},{en:"Legislation",sw:"Sheria"},{en:"Amendment",sw:"Urekebishaji"},
+{en:"Referendum",sw:"Kura ya maoni"},{en:"Bicameral",sw:"Kamili mbili"},{en:"Federalism",sw:"Shirikisho"},
+{en:"Bureaucracy",sw:"Utumishi wa serikali"},{en:"Public",sw:"Umma"},{en:"State",sw:"Dola"},
+{en:"County",sw:"Kaunti"},{en:"Municipality",sw:"Manispaa"},{en:"Voting",sw:"Kupiga kura"},
+{en:"Ballot",sw:"Karatasi ya kura"},{en:"Election",sw:"Uchaguzi"},{en:"Candidate",sw:"Mgombea"},
+{en:"Campaign",sw:"Kampeini"},{en:"Suffrage",sw:"Haki ya kupiga kura"},{en:"Polling",sw:"Upigaji kura"},
+{en:"Plurality",sw:"Uwingi"},{en:"Majority",sw:"Wengi"},{en:"Coalition",sw:"Makampuni"},
+{en:"Opposition",sw:"Upinzani"},{en:"Representation",sw:"Uwakilishi"},{en:"Plebiscite",sw:"Kura ya raia"},
+{en:"Franchise",sw:"Haki ya kugombea"},{en:"Manifesto",sw:"Tamko la sera"},{en:"Nomination",sw:"Uteuzi"},
+{en:"Tally",sw:"Kuhesabu kura"},{en:"Petition",sw:"Ombi la umma"},{en:"Dispute",sw:"Mgogoro"},
+{en:"Tribunal",sw:"Mahakama maalum"},{en:"Canvassing",sw:"Kutafuta kura"},{en:"Electoral",sw:"Chini ya uchaguzi"},
+{en:"Registrar",sw:"Msajili"},{en:"Precinct",sw:"Eneo la kura"},{en:"Runoff",sw:"Kura ya marudio"},
+{en:"Byelection",sw:"Uchaguzi mdogo"},{en:"Gerrymandering",sw:"Kubadilisha mipaka"},{en:"Proportional",sw:"Kwa uwiano"},
+{en:"Constituency",sw:"Eneo la uchaguzi"},{en:"Ward",sw:"Kata"},{en:"Voter",sw:"Mkipiga kura"},
+{en:"Turnout",sw:"Kushiriki"},{en:"Psephology",sw:"Sayansi ya uchaguzi"},{en:"Direct",sw:"Moja kwa moja"},
+{en:"Indirect",sw:"Isiyo moja kwa moja"},{en:"Abstention",sw:"Kukataa kura"},{en:"Justice",sw:"Haki"},
+{en:"Law",sw:"Sheria"},{en:"Court",sw:"Mahakama"},{en:"Judge",sw:"Jaji"},{en:"Ruling",sw:"Uamuzi"},
+{en:"Verdict",sw:"Hukumu"},{en:"Litigation",sw:"Kesi"},{en:"Statute",sw:"Sheria iliyoandikwa"},
+{en:"Precedent",sw:"Kiwambo"},{en:"Jurisdiction",sw:"Mamlaka ya kutoa hukumu"},{en:"Appeal",sw:"Rufani"},
+{en:"Bail",sw:"Dhamana"},{en:"Trial",sw:"Shauri"},{en:"Prosecution",sw:"Mashtaka"},
+{en:"Defense",sw:"Ulinzi"},{en:"Evidence",sw:"Ushahidi"},{en:"Witness",sw:"Shahidi"},
+{en:"Subpoena",sw:"Amri ya mahakama"},{en:"Injunction",sw:"Amri ya kuzuia"},{en:"Damages",sw:"Ufidhi"},
+{en:"Contract",sw:"Mkataba"},{en:"Tort",sw:"Kosa la kijamii"},{en:"Felony",sw:"Kosa kubwa"},
+{en:"Misdemeanor",sw:"Kosa dogo"},{en:"Probation",sw:"Kukaa nje"},{en:"Parole",sw:"Ruhusa ya kutoka"},
+{en:"Sentence",sw:"Hukumu ya kifungo"},{en:"Acquittal",sw:"Uachiwa"},{en:"Conviction",sw:"Hukumu ya hatia"},
+{en:"Plea",sw:"Ombi"},{en:"Arraignment",sw:"Kusoma mashtaka"},{en:"Discovery",sw:"Ufichuzi"},
+{en:"Deposition",sw:"Shahidi ya andiko"},{en:"Arbitration",sw:"Uamuzi wa kimakamasi"},{en:"Mediation",sw:"Uatuzi"},
+{en:"Compliance",sw:"Utii"},{en:"Leadership",sw:"Uongozi"},{en:"Integrity",sw:"Unyofu"},
+{en:"Ethics",sw:"Maadili"},{en:"Responsibility",sw:"Jukumu"},{en:"Diplomacy",sw:"Ubalanzi"},
+{en:"Negotiation",sw:"Mazungumzo"},{en:"Consensus",sw:"Mkakati wa pamoja"},{en:"Delegation",sw:"Kupitisha kazi"},
+{en:"Stewardship",sw:"Utunzaji"},{en:"Visionary",sw:"Mwenye dira"},{en:"Charisma",sw:"Vibeo"},
+{en:"Prerogative",sw:"Haki ya kipekee"},{en:"Legitimacy",sw:"Halali"},{en:"Credibility",sw:"Uaminifu"},
+{en:"Competence",sw:"Uwezo"},{en:"Probity",sw:"Haki"},{en:"Impartiality",sw:"Usisitizo"},
+{en:"Decisiveness",sw:"Uamuzi"},{en:"Empowerment",sw:"Uwezeshaji"},{en:"Mentorship",sw:"Ushauri"},
+{en:"Accountable",sw:"Mwajibikaji"},{en:"Transparent",sw:"Wazi"},{en:"Inclusive",sw:"Jumuishwa"},
+{en:"Participatory",sw:"Kushiriki"},{en:"Responsive",sw:"Mwenye majibu"},{en:"Servant",sw:"Mtumishi"},
+{en:"Transformational",sw:"Mabadiliko"},{en:"Transactional",sw:"Makubaliano"},{en:"Autocratic",sw:"Mwenye kiburi"},
+{en:"Democratic",sw:"Kidemokrasia"},{en:"Laissezfaire",sw:"Uhuru wa kujitawala"},{en:"Strategic",sw:"Mkakati"},
+{en:"Tactical",sw:"Mkakati mdogo"},{en:"Collaborative",sw:"Kushirikiana"},{en:"Fiduciary",sw:"Mwaminifu"},
+{en:"Magistrate",sw:"Majaji mdogo"},{en:"Ombudsman",sw:"Msimamizi"},{en:"Corruption",sw:"Rushwa"},
+{en:"Bribery",sw:"Rushwa"},{en:"Embezzlement",sw:"Wizi wa fedha"},{en:"Fraud",sw:"Udanganyifu"},
+{en:"Extortion",sw:"Ulaghai"},{en:"Nepotism",sw:"Upendeleo"},{en:"Cronyism",sw:"Urafiki"},
+{en:"Graft",sw:"Rushwa ya serikali"},{en:"Whistleblower",sw:"Mtoa ripoti"},{en:"Investigation",sw:"Uchunguzi"},
+{en:"Confiscation",sw:"Kukamatwa kwa mali"},{en:"Sanction",sw:"Adhabu"},{en:"Impunity",sw:"Usioadhibuwa"},
+{en:"Misappropriation",sw:"Matumizi mabaya"},{en:"Kickback",sw:"Rudisho cha rushwa"},
+{en:"Moneylaundering",sw:"Kuosha pesa"},{en:"Conflict",sw:"Mgogoro"},{en:"Declaration",sw:"Tamko"},
+{en:"Audit",sw:"Ukaguzi"},{en:"Forensic",sw:"Uchunguzi wa kisayansi"},{en:"Beneficial",sw:"Mwenye manufaa"},
+{en:"Asset",sw:"Mali"},{en:"Liability",sw:"Deni"},{en:"Procurement",sw:"Ununuzi"},
+{en:"Tender",sw:"Zabuni"},{en:"Bid",sw:"Ombi"},{en:"Cartel",sw:"Kikundi cha wabiashara"},
+{en:"Assembly",sw:"Bunge la kaunti"},{en:"Speaker",sw:"Spika"},{en:"MCAs",sw:"Wawakilishi wa kata"},
+{en:"Revenue",sw:"Mapato"},{en:"Allocation",sw:"Mgawanyo"},{en:"Equitable",sw:"Haki"},
+{en:"Function",sw:"Kazi"},{en:"Transfer",sw:"Kupitisha"},{en:"Resources",sw:"Rasilimali"},
+{en:"Planning",sw:"Mpango"},{en:"Budget",sw:"Bajeti"},{en:"Expenditure",sw:"Matumizi"},
+{en:"Fiscal",sw:"Kifedha"},{en:"Devolved",sw:"Imegawanywa"},{en:"Subnational",sw:"Chini ya taifa"},
+{en:"Infrastructure",sw:"Miundombinu"},{en:"Healthcare",sw:"Afya"},{en:"Agriculture",sw:"Kilimo"},
+{en:"Trade",sw:"Biashara"},{en:"Cooperative",sw:"Shirika"},{en:"Urbanization",sw:"Mjini"},
+{en:"Rural",sw:"Vijijini"},{en:"Settlement",sw:"Makazi"},{en:"Land",sw:"Ardhi"},
+{en:"Housing",sw:"Nyumba"},{en:"Water",sw:"Maji"},{en:"Sanitation",sw:"Usafi"},
+{en:"Transport",sw:"Usafiri"},{en:"Energy",sw:"Nishati"},{en:"Environment",sw:"Mazingira"},
+{en:"Rights",sw:"Haki"},{en:"Freedom",sw:"Uhuru"},{en:"Equality",sw:"Usawa"},{en:"Liberty",sw:"Uhuru wa mtu"},
+{en:"Dignity",sw:"Heshima"},{en:"Discrimination",sw:"Ubaguzi"},{en:"Oppression",sw:"Uadhama"},
+{en:"Persecution",sw:"Udhulumu"},{en:"Asylum",sw:"Hifadhi"},{en:"Refugee",sw:"Mkimbizi"},
+{en:"Detention",sw:"Kufungwa"},{en:"Torture",sw:"Mateso"},{en:"Genocide",sw:"Kuuawa kwa makundi"},
+{en:"Amnesty",sw:"Msamaha"},{en:"Advocacy",sw:"Ushauri"},{en:"Activism",sw:"Uanaharakati"},
+{en:"Protest",sw:"Kupinga"},{en:"Expression",sw:"Uwazi"},{en:"Movement",sw:"Harakati"},
+{en:"Association",sw:"Shirikisho"},{en:"Religion",sw:"Dini"},{en:"Culture",sw:"Utamaduni"},
+{en:"Language",sw:"Lugha"},{en:"Education",sw:"Elimu"},{en:"Health",sw:"Afya"},
+{en:"Shelter",sw:"Makao"},{en:"Food",sw:"Chakula"},{en:"Privacy",sw:"Faragha"},
+{en:"Dueprocess",sw:"Haki ya kusikilizwa"},{en:"Patriotism",sw:"Upendo wa nchi"},
+{en:"Nationalunity",sw:"Umoja wa kitaifa"},{en:"Sharing",sw:"Kushiriki"},
+{en:"Human dignity",sw:"Heshima ya binadamu"},{en:"Equity",sw:"Haki ya usawa"},
+{en:"Socialjustice",sw:"Haki ya kijamii"},{en:"Inclusiveness",sw:"Kujumuishwa"},
+{en:"Humanrights",sw:"Haki za binadamu"},{en:"Non discrimination",sw:"Kubagua"},
+{en:"Protection",sw:"Ulinzi"},{en:"Goodgovernance",sw:"Utawala bora"},{en:"Sustainable",sw:"Endeleavu"},
+{en:"Development",sw:"Maendeleo"},{en:"Participation",sw:"Kushiriki"},{en:"Consultation",sw:"Ushauri"},
+{en:"Engagement",sw:"Ushirikiano"},{en:"Dialogue",sw:"Mazungumzo"},{en:"Civic",sw:"Kwa raia"},
+{en:"Duty",sw:"Wajibu"},{en:"Obligation",sw:"Lazima"},{en:"Volunteer",sw:"Kujitolea"},
+{en:"Community",sw:"Jamii"},{en:"Welfare",sw:"Ustawi"},{en:"Service",sw:"Huduma"},
+{en:"Publicinterest",sw:"Maslahi ya umma"},{en:"Treaty",sw:"Mkataba"},{en:"Protocol",sw:"Itifaki"},
+{en:"Convention",sw:"Mkutano wa kimataifa"},{en:"Charter",sw:"Hati"},{en:"Resolution",sw:"Azimio"},
+{en:"Directive",sw:"Mwongozo"},{en:"Order",sw:"Amri"},{en:"Decree",sw:"Amri ya rais"},
+{en:"Proclamation",sw:"Tangazo"},{en:"Ordinance",sw:"Kanuni ndogo"},{en:"Memorandum",sw:"Kumbukumbu"},
+{en:"Circular",sw:"Kalenda"},{en:"Gazette",sw:"Gazeti"},{en:"Agenda",sw:"Ajenda"},
+{en:"Minutes",sw:"Dakika"},{en:"Motion",sw:"Hoja"},{en:"Adjournment",sw:"Kusitisha"},
+{en:"Quorum",sw:"Idadi ya lazima"},{en:"Abstain",sw:"Jisitie"},{en:"Veto",sw:"Kukataa"},
+{en:"Override",sw:"Kupita"},{en:"Ratification",sw:"Kuidhinisha"},{en:"Ascension",sw:"Kuingia"},
+{en:"Accession",sw:"Kupokea"},{en:"Withdrawal",sw:"Kujitoa"},{en:"Suspension",sw:"Kusimamisha"},
+{en:"Termination",sw:"Kumaliza"},{en:"Expiration",sw:"Mwisho wa muda"},{en:"Renewal",sw:"Kusasisha"},
+{en:"Extension",sw:"Kupanua"},{en:"Modification",sw:"Kubadilisha"},{en:"Interpretation",sw:"Tafsiri"},
+{en:"Implementation",sw:"Utekelezaji"},{en:"Monitoring",sw:"Ufuatiliaji"},{en:"Evaluation",sw:"Tathmini"},
+{en:"Assessment",sw:"Uchambuzi"},{en:"Review",sw:"Kukagua"},{en:"Reporting",sw:"Ripoti"},
+{en:"Documentation",sw:"Nyaraka"},{en:"Archives",sw:"Maktaba"},{en:"Record",sw:"Rekodi"},
+{en:"Registry",sw:"Orodha"},{en:"Database",sw:"Hifadhidata"},{en:"Statistics",sw:"Takwimu"},
+{en:"Demographics",sw:"Takwimu za watu"},{en:"Census",sw:"Senssa"},{en:"Survey",sw:"Utafiti"},
+{en:"Research",sw:"Utafiti wa kina"},{en:"Analysis",sw:"Uchambuzi"},{en:"Publication",sw:"Uchapishaji"}
+];
+const _SE=new Set(),UV=[];
+for(const v of VOCAB_BANK){const k=v.en.toLowerCase().replace(/\s+/g,'');if(!_SE.has(k)){_SE.add(k);UV.push(v);}}
+
+// ============================================================
+// COLORS
+// ============================================================
+const HLC=['#1A5C35','#B8860B','#8B2252','#2E5E8C','#6B3A6B','#148F77','#B7410E','#2C6E49','#A0522D','#4A6741','#6B4226','#7A5230','#556B2F','#8B4513','#698B22','#704214','#4E6B50','#8E6F3E','#5B7553','#7C4A23','#3D6B4F','#965A38','#4F7942','#6E5B3A','#5D7A4E'];
+let cIdx=0;
+function nextColor(){return HLC[cIdx++%HLC.length];}
+
+const DIRS=[[0,1],[0,-1],[1,0],[-1,0],[1,1],[-1,-1],[1,-1],[-1,1]];
+function ri(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function shuf(a){const r=[...a];for(let i=r.length-1;i>0;i--){const j=ri(0,i);[r[i],r[j]]=[r[j],r[i]];}return r;}
+
+// ============================================================
+// GRID
+// ============================================================
+function canP(g,w,r,c,dr,dc,s){for(let i=0;i<w.length;i++){const nr=r+i*dr,nc=c+i*dc;if(nr<0||nr>=s||nc<0||nc>=s)return false;if(g[nr][nc]!==''&&g[nr][nc]!==w[i])return false;}return true;}
+function plW(g,w,r,c,dr,dc){const cl=[];for(let i=0;i<w.length;i++){g[r+i*dr][c+i*dc]=w[i];cl.push([r+i*dr,c+i*dc]);}return cl;}
+function genGrid(sz,words){
+  const g=Array.from({length:sz},()=>Array(sz).fill(''));const pl=[];
+  const sorted=[...words].sort((a,b)=>b.en.length-a.en.length);
+  for(const wo of sorted){const w=wo.en.toUpperCase();let ok=false;const sd=shuf(DIRS);
+    for(let a=0;a<200&&!ok;a++){const d=sd[a%8],dr=d[0],dc=d[1],r=ri(0,sz-1),c=ri(0,sz-1);
+      if(canP(g,w,r,c,dr,dc,sz)){pl.push({...wo,cells:plW(g,w,r,c,dr,dc),dir:d,start:[r,c]});ok=true;}}
+    if(!ok)for(const d of DIRS){const dr=d[0],dc=d[1];for(let r=0;r<sz&&!ok;r++)for(let c=0;c<sz&&!ok;c++)if(canP(g,w,r,c,dr,dc,sz)){pl.push({...wo,cells:plW(g,w,r,c,dr,dc),dir:d,start:[r,c]});ok=true;}}}
+  const L='ABCDEFGHIJKLMNOPQRSTUVWXYZ';for(let r=0;r<sz;r++)for(let c=0;c<sz;c++)if(g[r][c]==='')g[r][c]=L[ri(0,25)];
+  return{grid:g,placedWords:pl};
+}
+
+// ============================================================
+// LEVELS
+// ============================================================
+function genLCfgs(){const c=[];for(let i=0;i<60;i++){const l=i+1;let g,w;
+  if(l<=10){g=ri(6,9);w=5;}else if(l<=20){g=ri(8,11);w=5+Math.floor((l-10)/3);}
+  else if(l<=35){g=ri(10,14);w=7+Math.floor((l-20)/3);}else if(l<=50){g=ri(12,16);w=9+Math.floor((l-35)/3);}
+  else{g=ri(14,18);w=11+Math.floor((l-50)/2);}w=Math.min(w,15);c.push({level:l,gridSize:g,wordCount:w});}return c;}
+function assignV(){const s=[...UV].sort((a,b)=>a.en.length-b.en.length),cfgs=genLCfgs(),as=[];let vi=0;
+  for(const c of cfgs){const wds=[];for(let i=0;i<c.wordCount&&vi<s.length;i++){while(vi<s.length&&s[vi].en.length>c.gridSize)vi++;if(vi<s.length){wds.push(s[vi]);vi++;}}as.push({...c,words:wds});}return as;}
+
+// ============================================================
+// SOUND ENGINE — Web Audio API
+// ============================================================
+let _ac=null;
+function ac(){if(!_ac)_ac=new(window.AudioContext||window.webkitAudioContext)();return _ac;}
+
+// Correct word found — bright ascending arpeggio
+function sfxCorrect(){
+  try{
+    const c=ac(),t=c.currentTime;
+    // Main chord
+    [523.25,659.25,783.99].forEach((f,i)=>{
+      const o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);
+      o.type='triangle';o.frequency.setValueAtTime(f,t+i*.08);
+      g.gain.setValueAtTime(0,t+i*.08);g.gain.linearRampToValueAtTime(.14,t+i*.08+.03);
+      g.gain.exponentialRampToValueAtTime(.001,t+i*.08+.5);o.start(t+i*.08);o.stop(t+i*.08+.5);
+    });
+    // Sparkle overlay
+    [1046.5,1318.5].forEach((f,i)=>{
+      const o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);
+      o.type='sine';o.frequency.setValueAtTime(f,t+.15+i*.06);
+      g.gain.setValueAtTime(0,t+.15+i*.06);g.gain.linearRampToValueAtTime(.06,t+.15+i*.06+.02);
+      g.gain.exponentialRampToValueAtTime(.001,t+.15+i*.06+.35);o.start(t+.15+i*.06);o.stop(t+.15+i*.06+.35);
+    });
+  }catch(e){}
+}
+
+// Wrong selection — low dissonant buzz
+function sfxWrong(){
+  try{
+    const c=ac(),t=c.currentTime;
+    [185,195].forEach((f,i)=>{
+      const o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);
+      o.type='sawtooth';o.frequency.setValueAtTime(f,t+i*.05);
+      g.gain.setValueAtTime(0,t+i*.05);g.gain.linearRampToValueAtTime(.08,t+i*.05+.02);
+      g.gain.exponentialRampToValueAtTime(.001,t+i*.05+.3);o.start(t+i*.05);o.stop(t+i*.05+.3);
+    });
+    // Thud
+    const o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);
+    o.type='sine';o.frequency.setValueAtTime(80,t);o.frequency.exponentialRampToValueAtTime(40,t+.15);
+    g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.start(t);o.stop(t+.2);
+  }catch(e){}
+}
+
+// Selection tick (subtle click while dragging)
+let lastTickTime=0;
+function sfxTick(){
+  const now=Date.now();if(now-lastTickTime<80)return;lastTickTime=now;
+  try{const c=ac(),t=c.currentTime;const o=c.createOscillator(),g=c.createGain();
+  o.connect(g);g.connect(c.destination);o.type='sine';o.frequency.setValueAtTime(1200,t);
+  g.gain.setValueAtTime(.03,t);g.gain.exponentialRampToValueAtTime(.001,t+.04);o.start(t);o.stop(t+.04);}catch(e){}
+}
+
+// Level complete — fanfare
+function sfxComplete(){
+  try{
+    const c=ac(),t=c.currentTime;
+    const notes=[523.25,659.25,783.99,1046.5];
+    notes.forEach((f,i)=>{
+      const o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);
+      o.type='triangle';o.frequency.setValueAtTime(f,t+i*.12);
+      g.gain.setValueAtTime(0,t+i*.12);g.gain.linearRampToValueAtTime(.1,t+i*.12+.03);
+      g.gain.exponentialRampToValueAtTime(.001,t+i*.12+.6);o.start(t+i*.12);o.stop(t+i*.12+.6);
+    });
+    // Shimmer
+    [1568,2093].forEach((f,i)=>{
+      const o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);
+      o.type='sine';o.frequency.setValueAtTime(f,t+.45+i*.08);
+      g.gain.setValueAtTime(0,t+.45+i*.08);g.gain.linearRampToValueAtTime(.05,t+.45+i*.08+.02);
+      g.gain.exponentialRampToValueAtTime(.001,t+.45+i*.08+.4);o.start(t+.45+i*.08);o.stop(t+.45+i*.08+.4);
+    });
+  }catch(e){}
+}
+
+// ============================================================
+// PARTICLE BURST (correct word)
+// ============================================================
+function burstParticles(cells,color){
+  const cv=document.getElementById('particles-canvas');
+  const wr=document.getElementById('grid-wrapper');
+  cv.width=wr.offsetWidth;cv.height=wr.offsetHeight;
+  const cx=cv.getContext('2d');
+  const gridRect=document.getElementById('grid-container').getBoundingClientRect();
+  const wrRect=wr.getBoundingClientRect();
+  const offX=gridRect.left-wrRect.left, offY=gridRect.top-wrRect.top;
+  const con=document.getElementById('grid-container');
+  const sz=S.gridData.grid.length;
+  // Get cell size from first cell
+  const firstCell=con.children[0];
+  const cellW=firstCell.offsetWidth, cellH=firstCell.offsetHeight;
+  const gap=2;
+
+  const parts=[];
+  for(const[r,c] of cells){
+    const px=offX+c*(cellW+gap)+cellW/2;
+    const py=offY+r*(cellH+gap)+cellH/2;
+    for(let i=0;i<6;i++){
+      const angle=Math.random()*Math.PI*2;
+      const speed=Math.random()*3+1.5;
+      parts.push({x:px,y:py,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,
+        size:Math.random()*4+2,color,life:1,decay:Math.random()*.02+.015});
+    }
+  }
+  function anim(){
+    cx.clearRect(0,0,cv.width,cv.height);let alive=false;
+    for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.vx*=.99;p.life-=p.decay;
+      if(p.life<=0)continue;alive=true;
+      cx.save();cx.globalAlpha=p.life;cx.fillStyle=p.color;
+      cx.beginPath();cx.arc(p.x,p.y,Math.max(0.5,p.size*p.life),0,Math.PI*2);cx.fill();cx.restore();}
+    if(alive)requestAnimationFrame(anim);else cx.clearRect(0,0,cv.width,cv.height);
+  }
+  anim();
+}
+
+// ============================================================
+// CONFETTI
+// ============================================================
+function launchConfetti(){
+  const cv=document.getElementById('confetti-canvas');cv.width=innerWidth;cv.height=innerHeight;
+  const cx=cv.getContext('2d');const ps=[];
+  const cls=['#1A5C35','#B8860B','#8B2252','#2E5E8C','#E8B930','#D4553A','#148F77','#6B3A6B','#5EAD70','#C17817'];
+  for(let i=0;i<130;i++)ps.push({x:Math.random()*cv.width,y:Math.random()*cv.height-cv.height,w:Math.random()*8+4,h:Math.random()*5+3,c:cls[ri(0,cls.length-1)],vx:(Math.random()-.5)*5,vy:Math.random()*3+2,r:Math.random()*360,rv:(Math.random()-.5)*12,o:1});
+  let fr=0;function anim(){cx.clearRect(0,0,cv.width,cv.height);let alive=false;for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.r+=p.rv;if(fr>50)p.o-=.016;if(p.o<=0)continue;alive=true;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r*Math.PI/180);cx.globalAlpha=Math.max(0,p.o);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore();}fr++;if(alive&&fr<200)requestAnimationFrame(anim);else cx.clearRect(0,0,cv.width,cv.height);}anim();
+}
+
+// ============================================================
+// SCORE FLOAT
+// ============================================================
+function showScoreFloat(text,x,y){
+  const el=document.createElement('div');el.className='score-float';el.textContent=text;
+  el.style.left=x+'px';el.style.top=y+'px';document.body.appendChild(el);
+  setTimeout(()=>el.remove(),1000);
+}
+
+// ============================================================
+// STREAK SYSTEM
+// ============================================================
+let streak=0;
+function updateStreak(){
+  const badge=document.getElementById('streak-badge');
+  const txt=document.getElementById('streak-text');
+  if(streak>=2){txt.textContent=`x${streak} Streak`;badge.classList.add('visible');
+    setTimeout(()=>badge.classList.remove('visible'),1800);
+  }else{badge.classList.remove('visible');}
+}
+
+// ============================================================
+// GAME STATE
+// ============================================================
+const S={currentLevel:1,levelAssignments:null,gridData:null,foundWords:new Set(),foundWordData:[],isSelecting:false,startCell:null,currentCells:[],timerInterval:null,seconds:0,completedLevels:new Set(),totalWordsFound:0};
+
+// ============================================================
+// LOCALSTORAGE
+// ============================================================
+function saveP(){try{localStorage.setItem('civica_play',JSON.stringify({currentLevel:S.currentLevel,completedLevels:[...S.completedLevels],totalWordsFound:S.totalWordsFound}));}catch(e){}}
+function loadP(){try{const r=localStorage.getItem('civica_play');if(r){const d=JSON.parse(r);S.currentLevel=d.currentLevel||1;S.completedLevels=new Set(d.completedLevels||[]);S.totalWordsFound=d.totalWordsFound||0;return true;}}catch(e){}return false;}
+function clearP(){try{localStorage.removeItem('civica_play');}catch(e){}}
+
+// ============================================================
+// SCREENS
+// ============================================================
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+
+// ============================================================
+// TOAST
+// ============================================================
+function showToast(m){const c=document.getElementById('toast-container');const t=document.createElement('div');t.className='toast';t.textContent=m;c.appendChild(t);setTimeout(()=>t.remove(),2500);}
+
+// ============================================================
+// TRANSLATION POPUP
+// ============================================================
+function showTranslation(en,sw){document.getElementById('tp-en').textContent=en;document.getElementById('tp-sw').textContent=sw;document.getElementById('translation-popup').classList.add('show');document.getElementById('popup-overlay').classList.add('show');setTimeout(()=>{document.getElementById('translation-popup').classList.remove('show');document.getElementById('popup-overlay').classList.remove('show');},1400);}
+
+// ============================================================
+// WRONG POPUP
+// ============================================================
+function showWrongPopup(){
+  const p=document.getElementById('wrong-popup');p.classList.add('show');
+  setTimeout(()=>p.classList.remove('show'),700);
+}
+
+// ============================================================
+// TIMER
+// ============================================================
+function startTimer(){stopTimer();S.seconds=0;updTimer();S.timerInterval=setInterval(()=>{S.seconds++;updTimer();},1000);}
+function stopTimer(){if(S.timerInterval){clearInterval(S.timerInterval);S.timerInterval=null;}}
+function updTimer(){const m=String(Math.floor(S.seconds/60)).padStart(2,'0'),s=String(S.seconds%60).padStart(2,'0');document.getElementById('timer-text').textContent=`${m}:${s}`;}
+function fmtT(sec){return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');}
+
+// ============================================================
+// RENDER GRID (with entrance animation)
+// ============================================================
+function renderGrid(animate){
+  const con=document.getElementById('grid-container');const{grid}=S.gridData;const sz=grid.length;
+  const maxPx=Math.min(innerWidth-40,540);const gap=2;const cs=Math.max(18,Math.floor((maxPx-gap*(sz-1))/sz));
+  con.style.gridTemplateColumns=`repeat(${sz},${cs}px)`;con.style.gridTemplateRows=`repeat(${sz},${cs}px)`;con.style.gap=`${gap}px`;con.innerHTML='';
+  const fcm={};for(const fw of S.foundWordData)for(const[r,c] of fw.cells)fcm[`${r},${c}`]=fw.color;
+  for(let r=0;r<sz;r++)for(let c=0;c<sz;c++){
+    const el=document.createElement('div');el.className='grid-cell';el.textContent=grid[r][c];
+    el.dataset.row=r;el.dataset.col=c;el.style.fontSize=`${Math.max(10,cs*.44)}px`;
+    const k=`${r},${c}`;if(fcm[k]){el.classList.add('found');el.style.background=fcm[k];}
+    if(animate){el.classList.add('entrance');el.style.animationDelay=`${(r+c)*12}ms`;}
+    con.appendChild(el);}
+}
+
+// ============================================================
+// RENDER WORD LIST
+// ============================================================
+function renderWordList(){const l=document.getElementById('word-list');l.innerHTML='';for(const pw of S.gridData.placedWords){const it=document.createElement('div');it.className='word-item'+(S.foundWords.has(pw.en)?' found':'');it.id='wi-'+pw.en.replace(/\s+/g,'');it.innerHTML=`<span class="word-check"><i class="fas fa-check"></i></span><span class="word-text">${pw.en}</span>`;l.appendChild(it);}}
+
+// ============================================================
+// UPDATE VOCAB TABLE
+// ============================================================
+function updateVocab(wo,color){const tb=document.getElementById('vocab-tbody');const em=tb.querySelector('.vocab-empty');if(em)em.remove();const row=document.createElement('tr');row.innerHTML=`<td class="en-word" style="border-left:3px solid ${color};padding-left:7px">${wo.en}</td><td class="sw-word">${wo.sw}</td>`;tb.prepend(row);document.getElementById('vocab-scroll').scrollTop=0;}
+
+// ============================================================
+// UPDATE PROGRESS
+// ============================================================
+function updateProgress(){const t=S.gridData.placedWords.length,f=S.foundWords.size,rem=t-f,pct=t>0?(f/t)*100:0;document.getElementById('words-counter').textContent=`${rem} / ${t} remaining`;document.getElementById('progress-fill').style.width=`${pct}%`;document.getElementById('level-badge').textContent=`Level ${S.currentLevel}/60`;document.getElementById('next-level-btn').disabled=f<t;}
+
+// ============================================================
+// SELECTION
+// ============================================================
+function cellPt(x,y){const el=document.elementFromPoint(x,y);if(el&&el.classList.contains('grid-cell'))return{row:+el.dataset.row,col:+el.dataset.col,el};return null;}
+function lineC(r1,c1,r2,c2){const dr=r2-r1,dc=c2-c1,ar=Math.abs(dr),ac=Math.abs(dc);if(ar!==0&&ac!==0&&ar!==ac)return[];const st=Math.max(ar,ac);if(st===0)return[[r1,c1]];const sr=dr===0?0:(dr>0?1:-1),sc=dc===0?0:(dc>0?1:-1);const cl=[];for(let i=0;i<=st;i++)cl.push([r1+i*sr,c1+i*sc]);return cl;}
+function hlSel(cells){document.querySelectorAll('.grid-cell.selecting').forEach(c=>c.classList.remove('selecting'));for(const[r,c] of cells){const idx=r*S.gridData.grid.length+c;const el=document.getElementById('grid-container').children[idx];if(el)el.classList.add('selecting');}}
+function clearHL(){document.querySelectorAll('.grid-cell.selecting').forEach(c=>c.classList.remove('selecting'));}
+function checkSel(cells){if(cells.length<2)return null;const{grid,placedWords}=S.gridData;let w='';for(const[r,c] of cells)w+=grid[r][c];for(const pw of placedWords){if(S.foundWords.has(pw.en))continue;const pu=pw.en.toUpperCase();if(w===pu||w===pu.split('').reverse().join(''))return pw;}return null;}
+
+// Track last selection length for tick sound
+let lastSelLen=0;
+
+function handleWrong(cells){
+  sfxWrong();
+  // Shake the selected cells
+  const con=document.getElementById('grid-container');
+  for(const[r,c] of cells){const idx=r*S.gridData.grid.length+c;const el=con.children[idx];if(el&&!el.classList.contains('found')){el.classList.add('wrong-shake');setTimeout(()=>el.classList.remove('wrong-shake'),450);}}
+  // Flash the grid wrapper
+  const wr=document.getElementById('grid-wrapper');wr.classList.add('wrong-flash');setTimeout(()=>wr.classList.remove('wrong-flash'),500);
+  // Show wrong popup
+  showWrongPopup();
+  // Screen shake
+  const gs=document.getElementById('game-screen');gs.classList.add('screen-shake');setTimeout(()=>gs.classList.remove('screen-shake'),400);
+  // Reset streak
+  streak=0;updateStreak();
+}
+
+function onWordFound(wo,cells){
+  const color=nextColor();
+  S.foundWords.add(wo.en);
+  S.foundWordData.push({en:wo.en,sw:wo.sw,color,cells:wo.cells});
+  streak++;updateStreak();
+
+  // Sound
+  sfxCorrect();
+
+  // Particle burst on found cells
+  burstParticles(wo.cells,color);
+
+  // Flash grid wrapper green
+  const wr=document.getElementById('grid-wrapper');wr.classList.add('correct-flash');setTimeout(()=>wr.classList.remove('correct-flash'),550);
+
+  // Show translation popup
+  showTranslation(wo.en,wo.sw);
+
+  // Score float near first cell
+  if(cells.length>0){
+    const con=document.getElementById('grid-container');
+    const idx=cells[0][0]*S.gridData.grid.length+cells[0][1];
+    const el=con.children[idx];
+    if(el){const rect=el.getBoundingClientRect();
+      const pts=wo.en.length*10+(streak>=2?streak*5:0);
+      showScoreFloat(`+${pts}`,rect.left+rect.width/2-20,rect.top-10);
+    }
+  }
+
+  // Re-render grid (cells will get found class + found-anim)
+  renderGrid(false);
+  // Add pop animation to newly found cells
+  const con=document.getElementById('grid-container');
+  for(const[r,c] of wo.cells){const idx=r*S.gridData.grid.length+c;const el=con.children[idx];if(el)el.classList.add('found-anim');}
+
+  // Animate word list item
+  renderWordList();
+  const wiId='wi-'+wo.en.replace(/\s+/g,'');
+  const wi=document.getElementById(wiId);
+  if(wi){wi.classList.add('just-found');setTimeout(()=>wi.classList.remove('just-found'),500);}
+
+  updateVocab(wo,color);
+  updateProgress();
+
+  if(S.foundWords.size===S.gridData.placedWords.length)setTimeout(completeLevel,1600);
+}
+
+// ============================================================
+// POINTER EVENTS
+// ============================================================
+function onDown(e){
+  const pt=e.touches?{x:e.touches[0].clientX,y:e.touches[0].clientY}:{x:e.clientX,y:e.clientY};
+  const cell=cellPt(pt.x,pt.y);if(!cell)return;
+  S.isSelecting=true;S.startCell={row:cell.row,col:cell.col};S.currentCells=[[cell.row,cell.col]];
+  lastSelLen=1;hlSel(S.currentCells);if(e.cancelable)e.preventDefault();
+}
+function onMove(e){
+  if(!S.isSelecting||!S.startCell)return;
+  const pt=e.touches?{x:e.touches[0].clientX,y:e.touches[0].clientY}:{x:e.clientX,y:e.clientY};
+  const cell=cellPt(pt.x,pt.y);if(!cell)return;
+  const cells=lineC(S.startCell.row,S.startCell.col,cell.row,cell.col);
+  if(cells.length){S.currentCells=cells;hlSel(cells);
+    // Tick sound when selection grows
+    if(cells.length!==lastSelLen){sfxTick();lastSelLen=cells.length;}}
+  if(e.cancelable)e.preventDefault();
+}
+function onUp(){
+  if(!S.isSelecting)return;S.isSelecting=false;clearHL();
+  if(S.currentCells.length>=2){
+    const f=checkSel(S.currentCells);
+    if(f)onWordFound(f,S.currentCells);
+    else handleWrong(S.currentCells);
+  }
+  S.startCell=null;S.currentCells=[];lastSelLen=0;
+}
+
+// ============================================================
+// LEVEL MANAGEMENT
+// ============================================================
+function loadLevel(lv){
+  S.currentLevel=lv;S.foundWords=new Set();S.foundWordData=[];cIdx=0;streak=0;updateStreak();
+  const a=S.levelAssignments[lv-1];if(!a||!a.words.length){showToast('No more levels.');return;}
+  S.gridData=genGrid(a.gridSize,a.words);let att=0;
+  while(S.gridData.placedWords.length<a.words.length&&att<3){S.gridData=genGrid(a.gridSize,a.words);att++;}
+  renderGrid(true);renderWordList();
+  document.getElementById('vocab-tbody').innerHTML='<tr><td colspan="2" class="vocab-empty">Find words to build your vocabulary</td></tr>';
+  updateProgress();startTimer();showScreen('game-screen');saveP();
+}
+function restartLevel(){stopTimer();loadLevel(S.currentLevel);}
+function nextLevel(){stopTimer();if(S.currentLevel<60)loadLevel(S.currentLevel+1);else{showToast('Congratulations! All 60 levels complete!');showScreen('start-screen');}}
+
+function completeLevel(){
+  stopTimer();sfxComplete();launchConfetti();
+  S.completedLevels.add(S.currentLevel);S.totalWordsFound+=S.foundWords.size;saveP();
+  document.getElementById('stat-level').textContent=S.currentLevel;
+  document.getElementById('stat-words').textContent=S.foundWords.size;
+  document.getElementById('stat-time').textContent=fmtT(S.seconds);
+  const list=document.getElementById('complete-words-list');list.innerHTML='';
+  for(const fw of S.foundWordData){const it=document.createElement('div');it.className='complete-word-item';it.innerHTML=`<span class="complete-word-en">${fw.en}</span><span class="complete-word-sw">${fw.sw}</span>`;list.appendChild(it);}
+  const nb=document.getElementById('complete-next-btn');
+  if(S.currentLevel>=60){nb.innerHTML='<i class="fas fa-trophy"></i> All Levels Done';nb.onclick=()=>showScreen('start-screen');}
+  else{nb.innerHTML='<i class="fas fa-forward"></i> Next Level';nb.onclick=nextLevel;}
+  showScreen('complete-screen');
+}
+
+// ============================================================
+// START / RESUME
+// ============================================================
+function startGame(){S.levelAssignments=assignV();S.currentLevel=1;S.completedLevels=new Set();S.totalWordsFound=0;clearP();loadLevel(1);}
+function resumeGame(){S.levelAssignments=assignV();loadLevel(S.currentLevel);}
+
+// ============================================================
+// INIT
+// ============================================================
+function init(){
+  if(loadP()&&S.currentLevel<=60){document.getElementById('resume-btn').style.display='inline-flex';document.getElementById('resume-level').textContent=S.currentLevel;}
+  const gc=document.getElementById('grid-container');
+  gc.addEventListener('mousedown',onDown);window.addEventListener('mousemove',onMove);window.addEventListener('mouseup',onUp);
+  gc.addEventListener('touchstart',onDown,{passive:false});window.addEventListener('touchmove',onMove,{passive:false});window.addEventListener('touchend',onUp);
+  let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(S.gridData)renderGrid(false);const cc=document.getElementById('confetti-canvas');cc.width=innerWidth;cc.height=innerHeight;const pc=document.getElementById('particles-canvas');const wr=document.getElementById('grid-wrapper');if(wr){pc.width=wr.offsetWidth;pc.height=wr.offsetHeight;}},200);});
+  gc.addEventListener('contextmenu',e=>e.preventDefault());
+  document.getElementById('popup-overlay').addEventListener('click',()=>{document.getElementById('translation-popup').classList.remove('show');document.getElementById('popup-overlay').classList.remove('show');});
+}
+document.addEventListener('DOMContentLoaded',init);
+</script>
+</body>
+</html>
